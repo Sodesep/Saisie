@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail de saisie SoDeSeP SA.</title>
+<style>
+:root{--vert:#12694e;--vert2:#418757;--orange:#e29b37;--gris:#67736d;--encre:#23302b;--fond:#f7f9f6;--filet:#e4eae4;--alerte:#ae463a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Aptos,"Segoe UI",system-ui,sans-serif;color:var(--encre);background:#fff;line-height:1.35}
+header{background:var(--vert);color:#fff;padding:28px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{font-family:"Aptos Display",Aptos,"Segoe UI",system-ui,sans-serif;font-size:24px;font-weight:700}
+.chip{font-size:12px;font-weight:700;letter-spacing:1px;border:1px solid #fff;border-radius:9px;padding:6px 12px}
+.surtitre{font-size:13px;font-weight:700;letter-spacing:1px;margin-top:20px}
+h1{margin:12px 0 0;font-family:"Aptos Display",Aptos,"Segoe UI",system-ui,sans-serif;font-size:30px;line-height:1.2}
+.trait{width:72px;height:5px;background:var(--orange);margin:14px 0}
+header p{margin:0;font-size:16px}
+main.wrap{padding:24px 20px 32px}
+.groupe{margin-bottom:24px}
+.etiquette{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:1px;color:var(--vert);margin-bottom:12px;text-transform:uppercase}
+.etiquette i{width:12px;height:12px;border-radius:50%;background:var(--orange);display:block}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.carte{display:flex;align-items:stretch;background:var(--fond);border:1px solid var(--filet);border-radius:9px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.35);text-decoration:none;color:inherit;min-height:88px}
+.carte:hover{border-color:var(--vert)}
+.carte:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fleche{align-self:center;margin-right:18px;width:12px;height:12px;border-top:3px solid var(--vert);border-right:3px solid var(--vert);transform:rotate(45deg);flex-shrink:0}
+.carte[aria-disabled="true"]{cursor:not-allowed;opacity:.7}
+.carte[aria-disabled="true"] .fleche{display:none}
+.indispo{font-size:13px;font-weight:700;color:var(--alerte)}
+.barre{width:8px;flex-shrink:0}
+.corps{flex:1;min-width:0;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.titre{display:flex;align-items:baseline;gap:12px}
+.num{font-size:17px;font-weight:700;color:var(--vert)}
+.nom{font-family:"Aptos Display",Aptos,"Segoe UI",system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1.2}
+.desc{font-size:15px;color:var(--gris)}
+.collect{background:var(--fond);border:1px solid var(--filet);border-radius:9px;padding:18px;margin-top:8px}
+.collect h2{margin:0 0 6px;font-family:"Aptos Display",Aptos,"Segoe UI",system-ui,sans-serif;font-size:21px}
+.collect p{margin:0 0 10px;font-size:15px}
+.collect ol{margin:0 0 12px;padding-left:20px;font-size:15px}
+.btn2{display:inline-block;background:#fff;color:var(--vert);border:2px solid var(--vert);font-size:15px;font-weight:700;padding:10px 16px;border-radius:9px;text-decoration:none;min-height:44px}
+.important{font-size:15px;margin:24px 0 12px}
+.important b{color:var(--alerte)}
+footer{border-top:1px solid var(--filet);padding:16px 0 28px;font-size:11px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><span class="brand">SoDeSeP SA.</span><span class="chip" id="campagne">CAMPAGNE 2026-2027</span></div>
+<div class="surtitre">PORTAIL DE SAISIE | SEMIS ET RÉCOLTES</div>
+<h1>Quelle fiche remplir ?</h1>
+<div class="trait"></div>
+<p>Toucher la fiche correspondant à l'opération du jour : le formulaire s'ouvre directement.</p>
+</div>
+</header>
+<main class="wrap">
+<div id="liste"></div>
+<section class="collect" aria-labelledby="t-collect">
+<h2 id="t-collect">Pas de réseau sur la ferme ?</h2>
+<p>Les fiches ci-dessus demandent une connexion à l'ouverture. Sans réseau, saisir dans KoboCollect, puis envoyer les données au retour du réseau.</p>
+<ol>
+<li>Ouvrir KoboCollect.</li>
+<li>Choisir « Remplir un formulaire vierge ».</li>
+<li>Sélectionner la fiche (00 à 05).</li>
+</ol>
+<a class="btn2" id="btn-collect" href="#">Ouvrir KoboCollect</a>
+</section>
+<p class="important"><b>Important : </b>choisir la ferme en tête de chaque formulaire avant de saisir.</p>
+</main>
+<footer><div class="wrap">SoDeSeP SA. | Portail de saisie | <span id="maj"></span> | Contact : <span id="contact"></span></div></footer>
+<script>
+/* ===== A MODIFIER ICI : liens des formulaires Kobo et contact ===== */
+var CONFIG = {
+  campagne: "2026-2027",
+  contact: "[CONTACT BIOMÉTRICIEN]",
+  miseAJour: "Novembre 2026",
+  packageKobo: "org.koboc.collect.android"
+};
+var GROUPES = [
+  {nom: "Une seule fois", fiches: [
+    {num: "00", titre: "Référentiel des parcelles", desc: "Enregistrer une parcelle : identifiant, surface, position GPS.", lien: "https://ee.kobotoolbox.org/x/imsns0aj"}]},
+  {nom: "Au champ", fiches: [
+    {num: "01", titre: "Semis", desc: "Ouvrir le cycle de culture d'une parcelle.", lien: "https://ee.kobotoolbox.org/x/lYSc1aUg"},
+    {num: "02", titre: "Suivi au champ", desc: "Épandage, traitements, épuration, contrôles DPV, incidents.", lien: "https://ee.kobotoolbox.org/x/lQK641YK"},
+    {num: "03", titre: "Récolte", desc: "Chaque passage de récolte : dates, surface, humidité.", lien: "https://ee.kobotoolbox.org/x/OvoywRDt"}]},
+  {nom: "À la station", fiches: [
+    {num: "04", titre: "Conditionnement et certification", desc: "Battage, calibrage, triage, traitement, échantillon DPV.", lien: "https://ee.kobotoolbox.org/x/BpV7mYgN"}]},
+  {nom: "Au magasin", fiches: [
+    {num: "05", titre: "Lots et stockage", desc: "Lot nature ou lot report, étiquetage, nombre d'unités.", lien: "https://ee.kobotoolbox.org/x/XdMk4Hc0"}]}
+];
+/* ================================================================== */
+var BARRES = ["var(--vert)", "var(--orange)", "var(--vert2)"];
+function el(tag, cls, txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e;}
+var racine = document.getElementById("liste"), i = 0;
+GROUPES.forEach(function(g){
+  var bloc = el("section","groupe");
+  var et = el("div","etiquette"); et.appendChild(el("i")); et.appendChild(el("span","",g.nom)); bloc.appendChild(et);
+  var gr = el("div","grille");
+  g.fiches.forEach(function(f){
+    var c = el("a","carte"), b = el("div","barre"); b.style.background = BARRES[i % 3]; i++;
+    var k = el("div","corps"), t = el("div","titre");
+    t.appendChild(el("span","num",f.num)); t.appendChild(el("span","nom",f.titre));
+    k.appendChild(t); k.appendChild(el("span","desc",f.desc));
+    if (f.lien) { c.href = f.lien; c.setAttribute("aria-label","Formulaire " + f.num + " : " + f.titre); }
+    else { c.href = "#"; c.setAttribute("aria-disabled","true"); k.appendChild(el("span","indispo","Lien à renseigner")); c.addEventListener("click", function(e){e.preventDefault();}); }
+    c.appendChild(b); c.appendChild(k); c.appendChild(el("span","fleche")); gr.appendChild(c);
+  });
+  bloc.appendChild(gr); racine.appendChild(bloc);
+});
+document.getElementById("campagne").textContent = "CAMPAGNE " + CONFIG.campagne;
+document.getElementById("contact").textContent = CONFIG.contact;
+document.getElementById("maj").textContent = CONFIG.miseAJour;
+var play = "https://play.google.com/store/apps/details?id=" + CONFIG.packageKobo;
+document.getElementById("btn-collect").href = "intent://#Intent;package=" + CONFIG.packageKobo + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+</script>
+</body>
+</html>
